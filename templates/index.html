@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask on Vercel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Flask Website on Vercel</h1>
+        <p>Welcome to your Python Flask application!</p>
+        <div class="features">
+            <div class="feature-card">
+                <h3>✅ Deployed</h3>
+                <p>Running on Vercel</p>
+            </div>
+            <div class="feature-card">
+                <h3>🐍 Python</h3>
+                <p>Powered by Flask</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Fast</h3>
+                <p>Serverless & Scalable</p>
+            </div>
+        </div>
+        <button onclick="testAPI()">Test API</button>
+        <div id="api-result"></div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('api-result');
+            try {
+                const response = await fetch('/api/hello');
+                const data = await response.json();
+                result.innerHTML = `<p class="success">API Response: ${data.message}</p>`;
+            } catch (error) {
+                result.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
